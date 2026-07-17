@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Prakruti 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ffe4f0, #fff0f6, #ffd6e8);
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
+    overflow-x: hidden;
+    color: #6b2b45;
+  }
+  @keyframes bgMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  .heart {
+    position: fixed;
+    top: -10%;
+    font-size: 22px;
+    color: #ff6f91;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 18px;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s ease;
+  }
+  .page.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1.title {
+    font-size: clamp(28px, 6vw, 46px);
+    color: #d6336c;
+    text-shadow: 2px 2px 0 #fff0f5;
+    margin-bottom: 6px;
+    animation: pop 1.4s ease infinite alternate;
+  }
+  @keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  .subtitle {
+    font-size: 18px;
+    color: #a83264;
+    margin-bottom: 30px;
+  }
+
+  .big-heart {
+    font-size: 90px;
+    color: #ff5c8a;
+    animation: beat 1.1s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px #ffb3c6);
+    margin-bottom: 10px;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(0.95); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+  }
+
+  .click-btn {
+    margin-top: 30px;
+    padding: 16px 34px;
+    font-size: 19px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff8fab, #ff5c8a);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 92, 138, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: wiggle 2.5s ease-in-out infinite;
+  }
+  .click-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 26px rgba(255, 92, 138, 0.6);
+  }
+  @keyframes wiggle {
+    0%, 100% { rotate: 0deg; }
+    5% { rotate: -3deg; }
+    10% { rotate: 3deg; }
+    15% { rotate: 0deg; }
+  }
+
+  .message-box {
+    max-width: 640px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(6px);
+    border-radius: 24px;
+    padding: 34px 28px;
+    margin-top: 10px;
+    box-shadow: 0 10px 40px rgba(255, 105, 145, 0.3);
+    border: 2px dashed #ff9fb8;
+  }
+
+  .love-text {
+    font-family: 'Brush Script MT', cursive;
+    font-size: clamp(30px, 7vw, 54px);
+    color: #e6396c;
+    margin: 12px 0;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 6px #ffb3c6; }
+    to { text-shadow: 0 0 20px #ff6f91, 0 0 6px #fff; }
+  }
+
+  .paragraph {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #7a2e4d;
+  }
+
+  .emoji-row {
+    font-size: 28px;
+    margin-top: 18px;
+    letter-spacing: 6px;
+  }
+  .emoji-row span {
+    display: inline-block;
+    animation: bounceEmoji 1.4s ease-in-out infinite;
+  }
+  .emoji-row span:nth-child(2) { animation-delay: 0.15s; }
+  .emoji-row span:nth-child(3) { animation-delay: 0.3s; }
+  .emoji-row span:nth-child(4) { animation-delay: 0.45s; }
+  .emoji-row span:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes bounceEmoji {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .nav-btn {
+    margin-top: 30px;
+    padding: 12px 28px;
+    font-size: 16px;
+    border: 2px solid #ff5c8a;
+    border-radius: 50px;
+    background: transparent;
+    color: #d6336c;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover {
+    background: #ff5c8a;
+    color: white;
+  }
+
+  .name-highlight {
+    color: #ff2d6f;
+    font-weight: bold;
+  }
+
+  .footer-note {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #b8567d;
+    opacity: 0.8;
+  }
+
+  .sparkle {
+    position: absolute;
+    font-size: 20px;
+    animation: sparkle 2s ease-in-out infinite;
+    opacity: 0.7;
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-container"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <h1 class="title">Hii Prakruti 💕</h1>
+  <p class="subtitle">this tiny website is only for you...</p>
+  <div class="big-heart">❤️</div>
+  <p class="subtitle">click the button and let your mood turn happpyyy 🥹✨</p>
+  <button class="click-btn" onclick="showLove()">Click me, cutiee 🌸</button>
+
+  <div class="message-box" id="loveBox" style="display:none; margin-top:26px;">
+    <div class="love-text">I loveee youuu soo muchhhh 💖</div>
+    <p class="paragraph">
+      Prakruti, you mean the whole world to me. Even when you're upset,
+      you're still the cutest, most precious person I know. I just want
+      to see that beautiful smile back on your face 🥺💗
+    </p>
+    <div class="emoji-row">
+      <span>🌷</span><span>🧸</span><span>🍰</span><span>🎀</span><span>💌</span>
+    </div>
+  </div>
+
+  <button class="nav-btn" onclick="goPage(2)">Read a lovely note for you ➜</button>
+  <p class="footer-note">made with lots of love, just for you 🐻💞</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <h1 class="title">For My Prakruti 🧸💗</h1>
+  <div class="message-box">
+    <div class="love-text">You are my favourite person 🌸</div>
+    <p class="paragraph">
+      Every time I think of you, my heart smiles, <span class="name-highlight">Prakruti</span>.
+      You are soft, kind, a little clumsy sometimes, and completely
+      adorable in every way. Whenever you're feeling low, please remember
+      that you are so deeply loved, so cherished, and so incredibly
+      special to me. I want to hold your hand through every happy day
+      and every hard one too. You make my world softer, brighter and so
+      much cuter just by being in it 🥹💕 <br><br>
+      So cheer up, my love — smile that cute smile, because
+      <span class="name-highlight">I love youuu soooo muchhhh</span>,
+      today, tomorrow and always 💞
+    </p>
+    <div class="emoji-row">
+      <span>🐻</span><span>🌷</span><span>🎀</span><span>🍓</span><span>💌</span>
+    </div>
+  </div>
+  <button class="nav-btn" onclick="goPage(1)">⟵ Back to your cute page</button>
+</section>
+
+<script>
+function showLove(){
+  document.getElementById('loveBox').style.display = 'block';
+  burstHearts();
+}
+
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// background floating hearts
+const heartsContainer = document.getElementById('hearts-container');
+const heartEmojis = ['💖','💕','💗','💓','🌸','💞'];
+function spawnHeart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (16 + Math.random()*20) + 'px';
+  h.style.animationDuration = (6 + Math.random()*6) + 's';
+  heartsContainer.appendChild(h);
+  setTimeout(()=> h.remove(), 13000);
+}
+setInterval(spawnHeart, 500);
+for(let i=0;i<12;i++) setTimeout(spawnHeart, i*150);
+
+function burstHearts(){
+  for(let i=0;i<20;i++){
+    setTimeout(spawnHeart, i*40);
+  }
+}
+</script>
+
+</body>
+</html>.  
+     (Make a link to direct open this  website)
